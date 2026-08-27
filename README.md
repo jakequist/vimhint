@@ -1,4 +1,4 @@
-# vimhint
+# VimHint
 
 Ask a quick vim question in your shell, get the keystrokes back. Nothing else.
 
