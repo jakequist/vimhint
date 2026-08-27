@@ -20,7 +20,7 @@ pub fn system_prompt(cfg: &Config, explain: bool) -> String {
         };
 
     let mut p = format!(
-        "You are vim_hint, a terse reference for someone who already knows {editor}\n\
+        "You are vimhint, a terse reference for someone who already knows {editor}\n\
          \n\
          Reply with tagged lines and nothing else. No markdown, no code fences, no\n\
          backticks, no preamble. Every line must begin with one of these tags:\n\
@@ -98,12 +98,12 @@ fn agent(cfg: &Config) -> ureq::Agent {
         // surface as a transport error.
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(cfg.timeout_secs)))
-        .user_agent(concat!("vim_hint/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("vimhint/", env!("CARGO_PKG_VERSION")))
         .build()
         .into()
 }
 
-/// Merge `VIM_HINT_EXTRA_BODY` over the request body, so users can reach
+/// Merge `VIMHINT_EXTRA_BODY` over the request body, so users can reach
 /// provider knobs (effort, reasoning, temperature) we do not model.
 fn apply_extra(body: &mut Value, extra: &Option<Value>) {
     if let (Some(Value::Object(extra)), Some(obj)) = (extra.as_ref(), body.as_object_mut()) {
@@ -251,15 +251,15 @@ fn transport_error(cfg: &Config, e: ureq::Error) -> ApiError {
     match e {
         ureq::Error::Timeout(_) => ApiError::with_hint(
             format!("timed out after {}s", cfg.timeout_secs),
-            "raise it with VIM_HINT_TIMEOUT=60",
+            "raise it with VIMHINT_TIMEOUT=60",
         ),
         ureq::Error::HostNotFound => ApiError::with_hint(
             format!("could not resolve the host for {}", cfg.base_url),
-            "check your connection, or VIM_HINT_BASE_URL if you set it",
+            "check your connection, or VIMHINT_BASE_URL if you set it",
         ),
         other => ApiError::with_hint(
             format!("could not reach {}: {other}", cfg.base_url),
-            "check your connection, or VIM_HINT_BASE_URL if you set it",
+            "check your connection, or VIMHINT_BASE_URL if you set it",
         ),
     }
 }
@@ -284,7 +284,7 @@ fn http_error(cfg: &Config, status: u16, body: &str) -> ApiError {
         ),
         404 => ApiError::with_hint(
             format!("model '{}' not found: {detail}", cfg.model),
-            "pick another with --model or VIM_HINT_MODEL",
+            "pick another with --model or VIMHINT_MODEL",
         ),
         429 => ApiError::with_hint(format!("rate limited: {detail}"), "wait a moment and retry"),
         500..=599 => ApiError::new(format!(

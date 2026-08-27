@@ -1,17 +1,17 @@
 [package]
-name = "vim_hint"
+name = "vimhint"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.74"
 description = "Ask a quick vim question, get the keystrokes back."
 authors = ["Jake Quist"]
 license = "MIT"
-repository = "https://github.com/jakequist/vim_hint"
-homepage = "https://github.com/jakequist/vim_hint"
+repository = "https://github.com/jakequist/vimhint"
+homepage = "https://github.com/jakequist/vimhint"
 readme = "README.md"
 keywords = ["vim", "neovim", "cli", "llm", "cheatsheet"]
 categories = ["command-line-utilities"]
-exclude = [".github/*", "install.sh"]
+exclude = [".github/*", "install.sh", "docs/*"]
 
 [dependencies]
 libc = "0.2"

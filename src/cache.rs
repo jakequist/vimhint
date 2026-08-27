@@ -27,21 +27,18 @@ pub fn key(parts: &[&str]) -> String {
 }
 
 pub fn dir() -> Option<PathBuf> {
-    if let Ok(custom) = std::env::var("VIM_HINT_CACHE_DIR") {
-        if !custom.trim().is_empty() {
-            return Some(PathBuf::from(custom));
-        }
+    if let Some(custom) = crate::config::env_var("VIMHINT_CACHE_DIR") {
+        return Some(PathBuf::from(custom));
     }
     let base = std::env::var_os("XDG_CACHE_HOME")
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?;
-    Some(base.join("vim_hint"))
+    Some(base.join("vimhint"))
 }
 
 fn ttl() -> u64 {
-    std::env::var("VIM_HINT_CACHE_TTL")
-        .ok()
+    crate::config::env_var("VIMHINT_CACHE_TTL")
         .and_then(|v| v.parse().ok())
         .unwrap_or(DEFAULT_TTL_SECS)
 }

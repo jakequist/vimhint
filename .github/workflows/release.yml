@@ -38,13 +38,13 @@ jobs:
 
       - name: Package
         run: |
-          tar -czf "vim_hint-${{ matrix.target }}.tar.gz" \
-            -C "target/${{ matrix.target }}/release" vim_hint
+          tar -czf "vimhint-${{ matrix.target }}.tar.gz" \
+            -C "target/${{ matrix.target }}/release" vimhint
 
       - uses: actions/upload-artifact@v4
         with:
-          name: vim_hint-${{ matrix.target }}
-          path: vim_hint-${{ matrix.target }}.tar.gz
+          name: vimhint-${{ matrix.target }}
+          path: vimhint-${{ matrix.target }}.tar.gz
           retention-days: 1
 
   release:
@@ -56,11 +56,11 @@ jobs:
           merge-multiple: true
 
       - name: Checksums
-        run: sha256sum vim_hint-*.tar.gz > SHA256SUMS && cat SHA256SUMS
+        run: sha256sum vimhint-*.tar.gz > SHA256SUMS && cat SHA256SUMS
 
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            vim_hint-*.tar.gz
+            vimhint-*.tar.gz
             SHA256SUMS
           generate_release_notes: true

@@ -44,7 +44,7 @@ impl Spinner {
 
         let active = enabled
             && std::io::stderr().is_terminal()
-            && std::env::var_os("VIM_HINT_NO_SPINNER").is_none()
+            && !crate::config::env_flag("VIMHINT_NO_SPINNER")
             && std::env::var_os("NO_COLOR").is_none()
             && std::env::var("TERM").map(|t| t != "dumb").unwrap_or(true);
 

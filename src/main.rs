@@ -11,7 +11,7 @@ use std::process::{Command, Stdio};
 use std::time::Instant;
 
 fn main() {
-    // Rust ignores SIGPIPE, which turns `vim_hint ... | head` into a panic on
+    // Rust ignores SIGPIPE, which turns `vimhint ... | head` into a panic on
     // a broken pipe. Restore the Unix default so we exit quietly instead.
     unsafe {
         libc::signal(libc::SIGPIPE, libc::SIG_DFL);
@@ -23,7 +23,7 @@ fn run() -> i32 {
     let args = match cli::parse(std::env::args().skip(1)) {
         Ok(a) => a,
         Err(e) => {
-            eprintln!("vim_hint: {e}");
+            eprintln!("vimhint: {e}");
             return 2;
         }
     };
@@ -35,7 +35,7 @@ fn run() -> i32 {
         return 0;
     }
     if args.version {
-        println!("vim_hint {}", cli::VERSION);
+        println!("vimhint {}", cli::VERSION);
         return 0;
     }
     if args.clear_cache {
@@ -46,7 +46,7 @@ fn run() -> i32 {
         }
     }
 
-    // A question can also arrive on stdin: `echo "..." | vim_hint`
+    // A question can also arrive on stdin: `echo "..." | vimhint`
     let query = if args.query.is_empty() && !std::io::stdin().is_terminal() {
         let mut buf = String::new();
         let _ = std::io::stdin().read_to_string(&mut buf);
@@ -158,7 +158,7 @@ fn ellipsize(s: &str, max: usize) -> String {
 }
 
 fn fail(style: &ui::Style, message: &str, hint: Option<&str>) -> i32 {
-    eprintln!("{} {}", style.err("vim_hint:"), message);
+    eprintln!("{} {}", style.err("vimhint:"), message);
     if let Some(h) = hint {
         eprintln!("  {}", style.gloss(h));
     }

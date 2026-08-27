@@ -22,7 +22,7 @@ impl Style {
     pub fn detect(force_off: bool) -> Style {
         let opted_out = force_off
             || std::env::var_os("NO_COLOR").is_some()
-            || std::env::var_os("VIM_HINT_NO_COLOR").is_some()
+            || crate::config::env_flag("VIMHINT_NO_COLOR")
             || std::env::var("TERM").map(|t| t == "dumb").unwrap_or(false);
         Style {
             color: !opted_out && std::io::stdout().is_terminal(),
@@ -172,7 +172,7 @@ fn looks_like_keys(line: &str) -> bool {
 ///
 /// The model is asked for tagged lines (`keys:` / `gloss:` / `mode:` / `note:`),
 /// which is unambiguous. If a model ignores that contract entirely -- a local
-/// model behind `VIM_HINT_BASE_URL`, say -- we fall back to reading the shape of
+/// model behind `VIMHINT_BASE_URL`, say -- we fall back to reading the shape of
 /// the lines instead, so a stubborn model still renders rather than breaking.
 pub fn parse(raw: &str) -> Hint {
     parse_tagged(raw).unwrap_or_else(|| parse_loose(raw))

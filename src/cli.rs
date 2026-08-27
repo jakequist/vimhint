@@ -1,4 +1,4 @@
-//! Hand-rolled argument parsing, so `vim_hint how do i quit` works without quotes.
+//! Hand-rolled argument parsing, so `vimhint how do i quit` works without quotes.
 
 use crate::config::Provider;
 
@@ -69,13 +69,13 @@ pub fn parse<I: IntoIterator<Item = String>>(argv: I) -> Result<Args, String> {
 
 pub fn help() -> String {
     format!(
-        "\x1b[1mvim_hint\x1b[0m {VERSION} — ask a quick vim question, get the keystrokes back
+        "\x1b[1mvimhint\x1b[0m {VERSION} — ask a quick vim question, get the keystrokes back
 
 \x1b[1mUSAGE\x1b[0m
-  vim_hint <question>
-  vim_hint \"how do I clear the buffer\"
-  echo \"how to split vertically\" | vim_hint
-  vim_hint modes        the mode map, offline — no key, no network
+  vimhint <question>
+  vimhint \"how do I clear the buffer\"
+  echo \"how to split vertically\" | vimhint
+  vimhint modes        the mode map, offline — no key, no network
 
 \x1b[1mOPTIONS\x1b[0m
   -e, --explain        add a few lines of why it works
@@ -92,23 +92,23 @@ pub fn help() -> String {
 
 \x1b[1mKEYS\x1b[0m
   The first of these that is set wins, and picks the provider with it:
-    VIM_HINT_OPENAI_API_KEY
-    VIM_HINT_ANTHROPIC_API_KEY
+    VIMHINT_OPENAI_API_KEY
+    VIMHINT_ANTHROPIC_API_KEY
     OPENAI_API_KEY
     ANTHROPIC_API_KEY
 
 \x1b[1mCONFIG\x1b[0m
-  VIM_HINT_PROVIDER     force openai or anthropic
-  VIM_HINT_MODEL        default: luna (openai) / claude-sonnet-5 (anthropic)
-  VIM_HINT_BASE_URL     point at any OpenAI-compatible server
-  VIM_HINT_FLAVOR       vim (default) or nvim
-  VIM_HINT_MAX_TOKENS   default 500
-  VIM_HINT_TIMEOUT      seconds, default 30
-  VIM_HINT_EXTRA_BODY   JSON merged into the request body
-  VIM_HINT_SYSTEM_PROMPT, VIM_HINT_CACHE_DIR, VIM_HINT_CACHE_TTL,
-  VIM_HINT_NO_SPINNER, VIM_HINT_NO_COLOR, NO_COLOR
+  VIMHINT_PROVIDER     force openai or anthropic
+  VIMHINT_MODEL        default: luna (openai) / claude-sonnet-5 (anthropic)
+  VIMHINT_BASE_URL     point at any OpenAI-compatible server
+  VIMHINT_FLAVOR       vim (default) or nvim
+  VIMHINT_MAX_TOKENS   default 500
+  VIMHINT_TIMEOUT      seconds, default 30
+  VIMHINT_EXTRA_BODY   JSON merged into the request body
+  VIMHINT_SYSTEM_PROMPT, VIMHINT_CACHE_DIR, VIMHINT_CACHE_TTL,
+  VIMHINT_NO_SPINNER, VIMHINT_NO_COLOR, NO_COLOR
 
-  https://github.com/jakequist/vim_hint"
+  https://github.com/jakequist/vimhint"
     )
 }
 

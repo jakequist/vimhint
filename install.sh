@@ -1,18 +1,18 @@
 #!/bin/sh
-# vim_hint installer
+# vimhint installer
 #
-#   curl -fsSL https://raw.githubusercontent.com/jakequist/vim_hint/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/jakequist/vimhint/main/install.sh | sh
 #
 # Environment:
-#   VIM_HINT_INSTALL_DIR   where to put the binary (default: ~/.local/bin)
-#   VIM_HINT_VERSION       a release tag such as v0.1.0 (default: latest)
+#   VIMHINT_INSTALL_DIR   where to put the binary (default: ~/.local/bin)
+#   VIMHINT_VERSION       a release tag such as v0.1.0 (default: latest)
 
 set -eu
 
-REPO="jakequist/vim_hint"
-BIN="vim_hint"
-INSTALL_DIR="${VIM_HINT_INSTALL_DIR:-$HOME/.local/bin}"
-VERSION="${VIM_HINT_VERSION:-latest}"
+REPO="jakequist/vimhint"
+BIN="vimhint"
+INSTALL_DIR="${VIMHINT_INSTALL_DIR:-$HOME/.local/bin}"
+VERSION="${VIMHINT_VERSION:-latest}"
 
 # --- pretty output, but only on a terminal -----------------------------------
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
@@ -73,7 +73,7 @@ main() {
 
     printf '\n%s%s%s %sfor %s%s\n\n' "$C_BOLD" "$BIN" "$C_OFF" "$C_DIM" "$target" "$C_OFF"
 
-    tmp=$(mktemp -d 2>/dev/null || mktemp -d -t vim_hint)
+    tmp=$(mktemp -d 2>/dev/null || mktemp -d -t vimhint)
     trap 'rm -rf "$tmp"' EXIT INT TERM
 
     step "downloading $VERSION"
