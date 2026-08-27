@@ -120,6 +120,9 @@ main() {
         *)
             printf '\n  %s%s is not on your PATH.%s Add this to your shell profile:\n\n' \
                 "$C_DIM" "$INSTALL_DIR" "$C_OFF"
+            # $PATH must stay literal here -- this line is meant to be pasted
+            # into a shell profile, not expanded now.
+            # shellcheck disable=SC2016
             printf '    export PATH="%s:$PATH"\n\n' "$INSTALL_DIR"
             ;;
     esac
